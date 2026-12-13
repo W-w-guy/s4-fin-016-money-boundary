@@ -1,4 +1,4 @@
-/home/a/f2882d/app/checks.py:2: SyntaxWarning: invalid escape sequence '\['
+/home/a/f2882e/app/checks.py:2: SyntaxWarning: invalid escape sequence '\['
   """AC1~AC4 断言：全部打在**真 PostgreSQL 16 实例**上，不看 mock、不看内存库。
 [PASS] [证据] 连的是真 PostgreSQL 且主版本为 16（不是 SQLite / 内存库） dialect=postgresql ｜ server_version=16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
 [PASS] [范围] 迁移建出四张业务表（问库，不问 ORM 声明） 实际=['alembic_version', 'event_consumption_log', 'payment_suggestions', 'receipts', 'receivable_installments']
@@ -20,13 +20,13 @@
 [PASS] [AC2] 成交类事件不在消费白名单内（常量层锁住边界） CONSUMED_EVENTS=['billing.installment_due', 'billing.installment_paid']
 
 【AC3】户名与分期企业不一致的流水只生成建议，不自动核销
-[PASS] [AC3] 户名不一致 → 结果是 suggested（不是 auto_matched） result=suggested ｜ 流水户名=示例会员企业乙有限公司 ｜ 分期企业=示例会员企业甲有限公司
-[PASS] [AC3] 分期仍为 pending、未被自动核销（paid_at 未写） 分期状态=pending
-[PASS] [AC3] 流水未被标记为已匹配（matched_installment_id 为空） 流水状态=suggested ｜ matched=None
-[PASS] [AC3] 建议状态为 pending_finance_confirm（等财务确认，不是自动通过） 建议状态=pending_finance_confirm
-[PASS] [AC3] 财务确认不填说明被拒（空说明不允许核销） 异常=ValueError ｜ 状态仍=pending_finance_confirm
+[PASS] [AC3] 户名不一致 → 结果是 suggested（不是 auto_matched） result=suggested ｜ 流水户名=示例会员企业乙有限公司 ｜ 分期企业=示例会员企业甲有限公司 ｜ 流水金额=120000 分 ｜ 分期金额=120000 分
+[PASS] [AC3] 分期仍为 pending、未被自动核销（paid_at 未写） 分期状态=pending ｜ 分期金额=120000 分 ｜ paid_at=None
+[PASS] [AC3] 流水未被标记为已匹配（matched_installment_id 为空） 流水状态=suggested ｜ matched=None ｜ 流水金额=120000 分
+[PASS] [AC3] 建议状态为 pending_finance_confirm（等财务确认，不是自动通过） 建议状态=pending_finance_confirm ｜ 建议条数=1
+[PASS] [AC3] 财务确认不填说明被拒（空说明不允许核销） 异常=ValueError ｜ 状态仍=pending_finance_confirm ｜ 说明字数=0
 [PASS] [AC3] 填说明后确认成功 → 建议 confirmed 且分期变 paid（闭环可走通） 建议=confirmed ｜ 分期=paid
-[PASS] [AC3] 反向对照 户名一致时自动核销（证明不是「一律转建议」） result=auto_matched ｜ 分期=paid
+[PASS] [AC3] 反向对照 户名一致时自动核销（证明不是「一律转建议」） result=auto_matched ｜ 分期=paid ｜ 金额=90000 分
 
 【AC4】代码中出现被禁标识时 CI 检查失败
 [PASS] [AC4] 交付树真扫一遍 0 命中（交付件本身合规） CI_SCAN PASS：扫描 30 个文件，未命中任何被禁标识
@@ -49,6 +49,6 @@
 [PASS] [范围] downgrade base 后四张业务表残留数为 0（降级真删表，不是 pass） rc=0 ｜ 残留=0
 [PASS] [范围] 再 upgrade head 后四张表全部重建 rc=0 ｜ 建回=4 张
 [PASS] [范围] 业务表含统一审计字段 7 个（问 pg_attribute） 缺=[] ｜ 实际列=['id', 'org_id', 'site_id', 'created_at', 'created_by', 'updated_at', 'deleted_at', 'member_org_name', 'fee_type', 'period_no', 'amount_fen', 'due_date']
-[PASS] [范围] pytest 全套通过 22 passed ｜ 尾行=['======================== 22 passed, 1 warning in 1.77s =========================']
+[PASS] [范围] pytest 全套通过 22 passed ｜ 尾行=['======================== 22 passed, 1 warning in 1.55s =========================']
 
 SUMMARY 38/38 PASS

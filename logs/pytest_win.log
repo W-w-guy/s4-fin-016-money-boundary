@@ -1,33 +1,33 @@
 ============================= test session starts =============================
 collecting ... collected 22 items
 
-tests/test_ac3_suggestion.py::test_ac3_name_match_auto_reconciles PASSED [  4%]
-tests/test_ac3_suggestion.py::test_ac3_name_mismatch_only_creates_suggestion PASSED [  9%]
-tests/test_ac3_suggestion.py::test_ac3_db_rejects_confirm_without_note PASSED [ 13%]
-tests/test_ac3_suggestion.py::test_ac3_confirm_with_note_closes_the_loop PASSED [ 18%]
-tests/test_ac3_suggestion.py::test_ac3_confirm_requires_note PASSED      [ 22%]
-tests/test_ac3_suggestion.py::test_ac3_name_match_tolerates_spaces_and_fullwidth PASSED [ 27%]
-tests/test_ac2_events.py::test_ac2_deal_closed_via_http_creates_no_installment PASSED [ 31%]
-tests/test_ac2_events.py::test_ac2_allowlisted_event_is_accepted PASSED  [ 36%]
-tests/test_ac2_events.py::test_ac2_deal_closed_creates_no_installment PASSED [ 40%]
-tests/test_ac2_events.py::test_ac2_consumed_event_set_excludes_deal_events PASSED [ 45%]
-tests/test_ac2_events.py::test_ac2_rejected_event_is_logged_with_reason PASSED [ 50%]
-tests/test_ac1_layers.py::test_ac1_db_layer_check_constraint_exists_in_catalog PASSED [ 54%]
-tests/test_ac1_layers.py::test_ac1_api_layer_accepts_all_four_allowed_types PASSED [ 59%]
-tests/test_ac1_layers.py::test_ac1_api_layer_rejects_forbidden_fee_type PASSED [ 63%]
-tests/test_ac1_layers.py::test_ac1_service_layer_accepts_allowed_types PASSED [ 68%]
-tests/test_ac1_layers.py::test_ac1_service_layer_rejects_forbidden_fee_type PASSED [ 72%]
-tests/test_ac1_layers.py::test_ac1_db_layer_rejects_forbidden_fee_type PASSED [ 77%]
-tests/test_ac4_ci_scan.py::test_ac4_clean_sample_passes PASSED           [ 81%]
-tests/test_ac4_ci_scan.py::test_ac4_scanner_catches_forbidden_token PASSED [ 86%]
-tests/test_ac4_ci_scan.py::test_ac4_scanner_checks_sql_and_ts_too PASSED [ 90%]
-tests/test_ac4_ci_scan.py::test_ac4_delivery_tree_is_clean PASSED        [ 95%]
-tests/test_ac4_ci_scan.py::test_ac4_scanner_does_not_leak_plaintext_to_log PASSED [100%]
+tests/test_ac4_ci_scan.py::test_ac4_scanner_catches_forbidden_token PASSED [  4%]
+tests/test_ac4_ci_scan.py::test_ac4_clean_sample_passes PASSED           [  9%]
+tests/test_ac4_ci_scan.py::test_ac4_delivery_tree_is_clean PASSED        [ 13%]
+tests/test_ac4_ci_scan.py::test_ac4_scanner_checks_sql_and_ts_too PASSED [ 18%]
+tests/test_ac4_ci_scan.py::test_ac4_scanner_does_not_leak_plaintext_to_log PASSED [ 22%]
+tests/test_ac3_suggestion.py::test_ac3_name_match_auto_reconciles PASSED [ 27%]
+tests/test_ac3_suggestion.py::test_ac3_name_match_tolerates_spaces_and_fullwidth PASSED [ 31%]
+tests/test_ac3_suggestion.py::test_ac3_name_mismatch_only_creates_suggestion PASSED [ 36%]
+tests/test_ac3_suggestion.py::test_ac3_confirm_requires_note PASSED      [ 40%]
+tests/test_ac3_suggestion.py::test_ac3_confirm_with_note_closes_the_loop PASSED [ 45%]
+tests/test_ac3_suggestion.py::test_ac3_db_rejects_confirm_without_note PASSED [ 50%]
+tests/test_ac2_events.py::test_ac2_allowlisted_event_is_accepted PASSED  [ 54%]
+tests/test_ac2_events.py::test_ac2_rejected_event_is_logged_with_reason PASSED [ 59%]
+tests/test_ac2_events.py::test_ac2_deal_closed_creates_no_installment PASSED [ 63%]
+tests/test_ac2_events.py::test_ac2_deal_closed_via_http_creates_no_installment PASSED [ 68%]
+tests/test_ac2_events.py::test_ac2_consumed_event_set_excludes_deal_events PASSED [ 72%]
+tests/test_ac1_layers.py::test_ac1_api_layer_accepts_all_four_allowed_types PASSED [ 77%]
+tests/test_ac1_layers.py::test_ac1_db_layer_rejects_forbidden_fee_type PASSED [ 81%]
+tests/test_ac1_layers.py::test_ac1_service_layer_accepts_allowed_types PASSED [ 86%]
+tests/test_ac1_layers.py::test_ac1_service_layer_rejects_forbidden_fee_type PASSED [ 90%]
+tests/test_ac1_layers.py::test_ac1_api_layer_rejects_forbidden_fee_type PASSED [ 95%]
+tests/test_ac1_layers.py::test_ac1_db_layer_check_constraint_exists_in_catalog PASSED [100%]
 
 ============================== warnings summary ===============================
-tests/test_ac3_suggestion.py::test_ac3_name_match_auto_reconciles
+tests/test_ac4_ci_scan.py::test_ac4_scanner_catches_forbidden_token
   E:\Python\python3.11\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
     util.warn_deprecated(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 22 passed, 1 warning in 2.59s ========================
+======================== 22 passed, 1 warning in 2.42s ========================

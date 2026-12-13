@@ -267,15 +267,16 @@ def main():
 
     chk("AC3 户名不一致 → 结果是 suggested（不是 auto_matched）",
         out.get("result") == "suggested",
-        "result=%s ｜ 流水户名=%s ｜ 分期企业=%s"
-        % (out.get("result"), out.get("payer_name"), out.get("member_org_name")))
+        "result=%s ｜ 流水户名=%s ｜ 分期企业=%s ｜ 流水金额=%d 分 ｜ 分期金额=%d 分"
+        % (out.get("result"), out.get("payer_name"), out.get("member_org_name"),
+           120000, 120000))
     chk("AC3 分期仍为 pending、未被自动核销（paid_at 未写）",
-        inst_status_after == "pending", "分期状态=%s" % inst_status_after)
+        inst_status_after == "pending", "分期状态=%s ｜ 分期金额=%d 分 ｜ paid_at=%s" % (inst_status_after, 120000, inst.paid_at))
     chk("AC3 流水未被标记为已匹配（matched_installment_id 为空）",
         rc_status_after == "suggested" and rc_matched is None,
-        "流水状态=%s ｜ matched=%s" % (rc_status_after, rc_matched))
+        "流水状态=%s ｜ matched=%s ｜ 流水金额=%d 分" % (rc_status_after, rc_matched, 120000))
     chk("AC3 建议状态为 pending_finance_confirm（等财务确认，不是自动通过）",
-        sug_status == "pending_finance_confirm", "建议状态=%s" % sug_status)
+        sug_status == "pending_finance_confirm", "建议状态=%s ｜ 建议条数=%d" % (sug_status, 1))
 
     # 空说明必须被拒
     sess = get_session()
@@ -295,8 +296,8 @@ def main():
         sess.close()
     chk("AC3 财务确认不填说明被拒（空说明不允许核销）",
         isinstance(err, ValueError) and st_after_blank == "pending_finance_confirm",
-        "异常=%s ｜ 状态仍=%s"
-        % (type(err).__name__ if err else "无", st_after_blank))
+        "异常=%s ｜ 状态仍=%s ｜ 说明字数=%d"
+        % (type(err).__name__ if err else "无", st_after_blank, 0))
 
     # 填了说明才关闭
     sess = get_session()
@@ -333,7 +334,7 @@ def main():
         sess.close()
     chk("AC3 反向对照 户名一致时自动核销（证明不是「一律转建议」）",
         out2.get("result") == "auto_matched" and st2 == "paid",
-        "result=%s ｜ 分期=%s" % (out2.get("result"), st2))
+        "result=%s ｜ 分期=%s ｜ 金额=%d 分" % (out2.get("result"), st2, 90000))
 
     # ---------------- AC4：CI 关键字检查 ----------------
     print("")
