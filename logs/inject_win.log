@@ -1,0 +1,16 @@
+[OK] 原件必须全绿：SUMMARY 38/38 PASS
+[CAUGHT] I01 app/service.py -> 测试正确地变红了：[FAIL] 断言器异常 ImportError: cannot import name 'service' from 'app' (C:\Users\MSI\AppData\Local\Temp\i
+[CAUGHT] I02 alembic/versions/0001_receivable_tables.py -> 测试正确地变红了：[FAIL] [范围] 迁移建出四张业务表（问库，不问 ORM 声明） 实际=['alembic_version']
+[CAUGHT] I03 app/schemas.py -> 测试正确地变红了：[FAIL] 断言器异常 ModuleNotFoundError: No module named 'app.schemas'
+[CAUGHT] I04 tools/ci_scan.py -> 测试正确地变红了：[FAIL] [AC4] 交付树真扫一遍 0 命中（交付件本身合规） E:\Python\python3.11\python.exe: can't open file 'C:\\Users\\MSI\
+[CAUGHT] I05 README.md -> 测试正确地变红了：[FAIL] [范围] 交付物存在且非空：README.md（README（资金边界说明）） 字节=0（门槛 2000）
+[CAUGHT] I06 README.md -> 测试正确地变红了：[FAIL] [范围] 交付物存在且非空：README.md（README（资金边界说明）） 字节=300（门槛 2000）
+[CAUGHT] I07 tests/test_ac1_layers.py -> 测试正确地变红了：[FAIL] [范围] 交付物存在且非空：tests/test_ac1_layers.py（AC1 三层测试） 字节=0（门槛 1500）
+[CAUGHT] I08 alembic/versions/0001_receivable_tables.py -> 测试正确地变红了：[FAIL] [范围] downgrade base 后四张业务表残留数为 0（降级真删表，不是 pass） rc=0 ｜ 残留=2
+[CAUGHT] I09 tools/ci_scan.py -> 测试正确地变红了：[FAIL] [AC4] 注入含被禁标识的文件后扫描失败（rc=1，检查器真有判别力） rc=0 ｜ CI_SCAN PASS：扫描 1 个文件，未命中任何被禁标识
+[CAUGHT] I10 tools/ci_scan.py -> 测试正确地变红了：[FAIL] [AC4] 注入含被禁标识的文件后扫描失败（rc=1，检查器真有判别力） rc=0 ｜ CI_SCAN PASS：扫描 1 个文件，未命中任何被禁标识
+[CAUGHT] I11 app/service.py -> 测试正确地变红了：[FAIL] [AC1] 第 2 层·服务层 抛 FeeTypeNotAllowed（绕过 Pydantic 也拦得住） 异常=IntegrityError ｜ 消息=(psycopg2.errors
+[CAUGHT] I12 app/service.py -> 测试正确地变红了：[FAIL] [AC3] 户名不一致 → 结果是 suggested（不是 auto_matched） result=auto_matched ｜ 流水户名=示例会员企业乙有限公司 ｜ 分期企业=示例
+[CAUGHT] I13 app/service.py -> 测试正确地变红了：[FAIL] [AC2] 事件被明确拒绝而非静默丢弃 disposition=accepted ｜ reason=in CONSUMED_EVENTS
+[OK] 交付树只读校验 差异=0 []
+INJECT SUMMARY  抓到 13/13，未抓 0，失效 0

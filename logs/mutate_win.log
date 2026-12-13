@@ -1,0 +1,16 @@
+[OK] 原件必须全绿：SUMMARY 38/38 PASS
+[CAUGHT] M01 -> 测试正确地变红了：[FAIL] [AC1] 第 3 层·数据库 CHECK 触发 IntegrityError（绕过全部 Python 校验也拦得住） 约束名命中=False
+[CAUGHT] M02 -> 测试正确地变红了：[FAIL] [AC1] 库内 CHECK 定义逐字含四个允许值（从 pg_constraint 读原文，不看我的常量） 逐值命中={'membership_fee': True, 'rent': True, 'serv
+[CAUGHT] M03 -> 测试正确地变红了：[FAIL] [范围] downgrade base 后四张业务表残留数为 0（降级真删表，不是 pass） rc=0 ｜ 残留=2
+[CAUGHT] M04 -> 测试正确地变红了：[FAIL] [AC1] 反向对照 四个合法值全部创建成功（证明不是「一律拒绝」） 成功=[] ｜ 异常=TypeError
+[CAUGHT] M05 -> 测试正确地变红了：[FAIL] [AC1] ORM 声明的 CHECK 与迁移一致（两处都含四个允许值，防静默漂移） ORM 侧逐值={'membership_fee': True, 'rent': True, 'service_fee'
+[CAUGHT] M06 -> 测试正确地变红了：[FAIL] [AC1] 第 2 层·服务层 抛 FeeTypeNotAllowed（绕过 Pydantic 也拦得住） 异常=IntegrityError ｜ 消息=(psycopg2.errors.CheckViol
+[CAUGHT] M07 -> 测试正确地变红了：[FAIL] [AC2] 事件被明确拒绝而非静默丢弃 disposition=accepted ｜ reason=in CONSUMED_EVENTS
+[CAUGHT] M08 -> 测试正确地变红了：[FAIL] [AC3] 户名不一致 → 结果是 suggested（不是 auto_matched） result=auto_matched ｜ 流水户名=示例会员企业乙有限公司 ｜ 分期企业=示例会员企业甲有限公司
+[CAUGHT] M09 -> 测试正确地变红了：[FAIL] [AC3] 财务确认不填说明被拒（空说明不允许核销） 异常=IntegrityError ｜ 状态仍=pending_finance_confirm
+[CAUGHT] M10 -> 测试正确地变红了：[FAIL] [AC1] 第 1 层·接口层 返回 422（Pydantic Literal 拦截，请求进不到服务层） http=-1 ｜ 首条错误=JSONDecodeError: Expecting value: l
+[CAUGHT] M11 -> 测试正确地变红了：[FAIL] [AC4] 注入含被禁标识的文件后扫描失败（rc=1，检查器真有判别力） rc=0 ｜ CI_SCAN PASS：扫描 1 个文件，未命中任何被禁标识
+[OK] 交付树只读校验 差异=0 []
+MUTATION SUMMARY  CAUGHT 11 / MISSED 0 / INVALID 0（共 11 条）
+
+======================================================================

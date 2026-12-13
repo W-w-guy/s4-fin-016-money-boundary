@@ -1,0 +1,67 @@
+{
+ "pid": 2882,
+ "code": "S4-FIN-016",
+ "price": 7600,
+ "reference": 9500,
+ "acs": [
+  {
+   "n": 1,
+   "text": "以 fee_type=deal_payment 创建分期，在接口、服务、数据库三层均被拒（3 条测试）",
+   "prefixes": [
+    "[PASS] [AC1] 第 1 层·接口层 返回 422",
+    "[PASS] [AC1] 第 1 层·接口层 被拒后库里一行都没多",
+    "[PASS] [AC1] 第 2 层·服务层 抛 FeeTypeNotAllowed",
+    "[PASS] [AC1] 第 3 层·数据库 CHECK 触发 IntegrityError",
+    "[PASS] [AC1] 库内 CHECK 定义逐字含四个允许值",
+    "[PASS] [AC1] ORM 声明的 CHECK 与迁移一致",
+    "[PASS] [AC1] 反向对照 四个合法值全部创建成功"
+   ],
+   "cmd": "python -m pytest tests/test_ac1_layers.py -v && python tools/verify.py"
+  },
+  {
+   "n": 2,
+   "text": "投递 deal.closed 事件后不产生任何回款计划",
+   "prefixes": [
+    "[PASS] [AC2] 投递 deal.closed 后分期表行数不变",
+    "[PASS] [AC2] 事件被明确拒绝而非静默丢弃",
+    "[PASS] [AC2] 库里留下 rejected 日志且 reason 非空",
+    "[PASS] [AC2] 反向对照 白名单内的",
+    "[PASS] [AC2] 成交类事件不在消费白名单内"
+   ],
+   "cmd": "python -m pytest tests/test_ac2_events.py -v && python tools/verify.py"
+  },
+  {
+   "n": 3,
+   "text": "户名与分期企业不一致的流水只生成建议，不自动核销",
+   "prefixes": [
+    "[PASS] [AC3] 户名不一致 → 结果是 suggested",
+    "[PASS] [AC3] 分期仍为 pending、未被自动核销",
+    "[PASS] [AC3] 流水未被标记为已匹配",
+    "[PASS] [AC3] 建议状态为 pending_finance_confirm",
+    "[PASS] [AC3] 财务确认不填说明被拒",
+    "[PASS] [AC3] 填说明后确认成功",
+    "[PASS] [AC3] 反向对照 户名一致时自动核销"
+   ],
+   "cmd": "python -m pytest tests/test_ac3_suggestion.py -v && python tools/verify.py"
+  },
+  {
+   "n": 4,
+   "text": "代码中出现会员间转账类接口字样时 CI 检查失败（被禁清单见 tools/ci_scan.py）",
+   "prefixes": [
+    "[PASS] [AC4] 交付树真扫一遍 0 命中",
+    "[PASS] [AC4] 注入含被禁标识的文件后扫描失败",
+    "[PASS] [AC4] 命中日志对被禁标识打码",
+    "[PASS] [AC4] 反向对照 干净文件 0 命中"
+   ],
+   "cmd": "python tools/ci_scan.py && python -m pytest tests/test_ac4_ci_scan.py -v"
+  }
+ ],
+ "deliverables": [
+  "app/schemas.py（接口层校验）",
+  "app/service.py（服务层校验）",
+  "alembic/versions/0001_receivable_tables.py（数据库 CHECK）",
+  "tools/ci_scan.py（CI 关键字检查脚本）",
+  "tests/（22 个用例，按 AC 分四个文件）",
+  "README.md（资金边界与例外处理流程）"
+ ]
+}
